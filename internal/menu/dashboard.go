@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/fatawaimamalmuftin/koda-b8-db2/internal/session"
+	"github.com/fatawaimamalmuftin/koda-b8-db2/internal/wallet"
 )
 
 func Dashboard() {
@@ -33,7 +34,20 @@ func Dashboard() {
 		switch pilih {
 
 		case 1:
-			fmt.Println("Show Balance")
+
+			info, err := wallet.ShowBalance(session.Current.ID)
+
+			if err != nil {
+				fmt.Println(err)
+				break
+			}
+
+			fmt.Println()
+			fmt.Println("========== WALLET ==========")
+			fmt.Println("Nama          :", info.FullName)
+			fmt.Println("Wallet Number :", info.WalletNumber)
+			fmt.Printf("Balance       : Rp %.2f\n", info.Balance)
+			fmt.Println("============================")
 
 		case 2:
 			fmt.Println("Transfer")

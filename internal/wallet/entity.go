@@ -10,3 +10,9 @@ type Wallet struct {
 	CreatedAt    time.Time
 	UpdatedAt    time.Time
 }
+
+type WalletInfo struct {
+	FullName     string
+	WalletNumber string
+	Balance      float64
+}

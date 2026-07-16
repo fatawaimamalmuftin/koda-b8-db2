@@ -24,3 +24,27 @@ func Create(wallet Wallet) error {
 
 	return err
 }
+
+func GetWalletByUserID(userID int) (WalletInfo, error) {
+
+	var wallet WalletInfo
+
+	query := `
+	SELECT
+		users.full_name,
+		wallets.wallet_number,
+		wallets.balance
+	FROM users
+	JOIN wallets
+	ON users.id = wallets.user_id
+	WHERE users.id = $1
+	`
+
+	err := config.DB.QueryRow(query, userID).Scan(
+		&wallet.FullName,
+		&wallet.WalletNumber,
+		&wallet.Balance,
+	)
+
+	return wallet, err
+}
