@@ -28,3 +28,37 @@ func Create(user User) error {
 
 	return err
 }
+
+func FindByUsername(username string) (User, error) {
+
+	var user User
+
+	query := `
+	SELECT
+		id,
+		full_name,
+		username,
+		email,
+		password_hash,
+		role_id,
+		is_active,
+		created_at,
+		updated_at
+	FROM users
+	WHERE username = $1
+	`
+
+	err := config.DB.QueryRow(query, username).Scan(
+		&user.ID,
+		&user.FullName,
+		&user.Username,
+		&user.Email,
+		&user.PasswordHash,
+		&user.RoleID,
+		&user.IsActive,
+		&user.CreatedAt,
+		&user.UpdatedAt,
+	)
+
+	return user, err
+}
