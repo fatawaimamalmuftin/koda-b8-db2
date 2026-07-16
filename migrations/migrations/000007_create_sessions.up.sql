@@ -1,0 +1,15 @@
+CREATE TABLE sessions(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    token TEXT NOT NULL,
+
+    is_revoked BOOLEAN DEFAULT FALSE,
+
+    expired_at TIMESTAMP NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_session_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
