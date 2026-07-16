@@ -2,7 +2,7 @@ package user
 
 import "github.com/fatawaimamalmuftin/koda-b8-db2/config"
 
-func Create(user User) error {
+func Create(user User) (int, error) {
 
 	query := `
 	INSERT INTO users
@@ -15,18 +15,25 @@ func Create(user User) error {
 	)
 	VALUES
 	($1,$2,$3,$4,$5)
+	RETURNING id
 	`
 
-	_, err := config.DB.Exec(
+	var id int
+
+	err := config.DB.QueryRow(
 		query,
 		user.FullName,
 		user.Username,
 		user.Email,
 		user.PasswordHash,
 		user.RoleID,
-	)
+	).Scan(&id)
 
-	return err
+	if err != nil {
+		return 0, err
+	}
+
+	return id, nil
 }
 
 func FindByUsername(username string) (User, error) {
