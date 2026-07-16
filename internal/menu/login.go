@@ -32,7 +32,10 @@ func LoginMenu() {
 		return
 	}
 
+	fmt.Println()
 	fmt.Println("===================================")
 	fmt.Println("✅ Login Success")
 	fmt.Println("===================================")
+
+	Dashboard()
 }
