@@ -1,85 +1,93 @@
 # ERD E-Wallet
-
-```bash
-## ENTITAS
-1. USER
-2. WALLET
-3. TRANSAKSI
-4. TOPUP
-5. TRANSFER
-6. PAYMENT
-```
-
-```bash
-## KARDINALITAS
-1. USER 1:1 WALLET
-2. WALLET 1:M TRANSAKSI
-3. TRANSAKSI 1:1/0 TOPUP
-4. TRANSAKSI 1:1/0 TRANSFER
-5. TRANSAKSI 1:1/0 PAYMENT
-```
-
-```bash
-# DIAGRAM ERD
-```
-
 ```mermaid
 erDiagram
 
-USER{
-    int Id PK
-    string name
-    int NIK
-    string gender
-    string email
-    string password
-    int no_hp
-    string addres
-}
+    ROLES {
+        INT id PK
+        VARCHAR name
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
 
-WALLET{
-    int Id PK
-    float64 saldo
-    int Id_USER FK
-}
+    USERS {
+        INT id PK
+        VARCHAR full_name
+        VARCHAR username
+        VARCHAR password_hash
+        BOOLEAN is_active
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
 
-TRANSAKSI{
-    int Id PK
-    int Id_WALLET_pengirim FK    
-    int Id_WALLET_penerima FK  
-    float64 nominal
-    date tgl  
-    int Id_WALLET FK
-}
+        INT role_id FK
+    }
 
-TOPUP{
-    int Id PK
-    float64 nominal
-    string metode
-    date tgl
-    int Id_transaksi FK
-}
+    WALLETS {
+        INT id PK
+        DECIMAL balance
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
 
-TRANSFER{
-    int Id PK
-    int Id_WALLET_pengirim FK    
-    int Id_WALLET_penerima FK
-    float64 nominal
-    date tgl
-    int  Id_TRANSAKSI FK
-}
+        INT user_id FK
+    }
 
-PAYMENT{
-    int Id PK
-    string merchant
-    float64 nominal
-    date tgl
-    int  Id_TRANSAKSI FK
-}
+    TRANSACTION_TYPES {
+        INT id PK
+        VARCHAR name
+        TIMESTAMP created_at
+    }
 
-USER ||--|| WALLET : MEMILIKI
-WALLET ||--o{ TRANSAKSI : MENCATAT
-TRANSAKSI ||--o| TOPUP : TOPUP
-TRANSAKSI ||--o| TRANSFER : TRANSFER
-TRANSAKSI ||--o| PAYMENT : PAYMENT
+    TRANSACTIONS {
+        INT id PK
+        DECIMAL amount
+        VARCHAR description
+        TIMESTAMP created_at
+
+        INT sender_wallet_id FK
+        INT receiver_wallet_id FK
+        INT transaction_type_id FK
+    }
+
+    PASSWORD_RESETS {
+        INT id PK
+        VARCHAR token
+        BOOLEAN used
+        TIMESTAMP expired_at
+        TIMESTAMP created_at
+
+        INT user_id FK
+    }
+
+    SESSIONS {
+        INT id PK
+        VARCHAR token
+        TIMESTAMP expired_at
+        TIMESTAMP created_at
+
+        INT user_id FK
+    }
+
+    AUDIT_LOGS {
+        INT id PK
+        VARCHAR action
+        TEXT description
+        TIMESTAMP created_at
+        
+        INT user_id FK
+    }
+
+    ROLES ||--o{ USERS : memiliki
+
+    USERS ||--|| WALLETS : memiliki
+
+    USERS ||--o{ PASSWORD_RESETS : permintaan
+
+    USERS ||--o{ SESSIONS : login
+
+    USERS ||--o{ AUDIT_LOGS : melakukan
+
+    TRANSACTION_TYPES ||--o{ TRANSACTIONS : type
+
+    WALLETS ||--o{ TRANSACTIONS : pengirim
+
+    WALLETS ||--o{ TRANSACTIONS : penerima
 ```
