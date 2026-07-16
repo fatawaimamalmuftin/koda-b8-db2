@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/fatawaimamalmuftin/koda-b8-db2/internal/user"
 )
@@ -26,6 +27,11 @@ func RegisterMenu() {
 	fmt.Print("Password : ")
 	u.PasswordHash, _ = reader.ReadString('\n')
 
+	u.FullName = strings.TrimSpace(u.FullName)
+	u.Username = strings.TrimSpace(u.Username)
+	u.Email = strings.TrimSpace(u.Email)
+	u.PasswordHash = strings.TrimSpace(u.PasswordHash)
+
 	err := user.Register(u)
 
 	if err != nil {
@@ -33,5 +39,7 @@ func RegisterMenu() {
 		return
 	}
 
-	fmt.Println("Register Success")
+	fmt.Println("===================================")
+	fmt.Println("✅ Register Success")
+	fmt.Println("===================================")
 }

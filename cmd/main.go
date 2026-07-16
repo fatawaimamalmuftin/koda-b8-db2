@@ -17,4 +17,5 @@ func Clear() {
 func main() {
 	config.ConnectDB()
 	menu.RegisterMenu()
+	menu.LoginMenu()
 }

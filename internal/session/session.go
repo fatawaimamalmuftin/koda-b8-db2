@@ -1,5 +1,10 @@
 package session
 
-import "github.com/fatawaimamalmuftin/koda-b8-db2/internal/user"
+type Session struct {
+	ID       int
+	Username string
+	RoleID   int
+	IsLogin  bool
+}
 
-var CurrentUser user.User
+var Current Session
